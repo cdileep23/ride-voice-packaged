@@ -1,17 +1,19 @@
 import os
 
-from google import genai
+from anthropic import Anthropic
 
-client = genai.Client(
-    vertexai=True,
-    project=os.getenv("GOOGLE_CLOUD_PROJECT"),
-    location=os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1"),
-)
+client = Anthropic(api_key=os.environ["ANALYTICS_ANTHROPIC_KEY"])
 
 
 def summarize(trips: list[dict]) -> str:
-    reply = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=f"Summarize these trips for a rider in two sentences: {trips}",
+    reply = client.messages.create(
+        model="claude-haiku-4-5-20251001",
+        max_tokens=200,
+        messages=[
+            {
+                "role": "user",
+                "content": f"Summarize these trips for a rider in two sentences: {trips}",
+            }
+        ],
     )
-    return reply.text
+    return reply.content[0].text

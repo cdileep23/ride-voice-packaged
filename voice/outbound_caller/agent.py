@@ -1,7 +1,7 @@
 import os
 
 from livekit.agents import Agent, AgentSession, JobContext, WorkerOptions, cli, function_tool
-from livekit.plugins import deepgram, openai, silero
+from livekit.plugins import anthropic, deepgram, silero
 
 SIP_TRUNK_ID = os.getenv("SIP_OUTBOUND_TRUNK_ID")
 HOME = os.environ.get("HOME")
@@ -25,8 +25,8 @@ async def entrypoint(ctx: JobContext) -> None:
     await ctx.connect()
     session = AgentSession(
         stt=deepgram.STT(),
-        llm=openai.LLM(model="gpt-4.1-mini"),
-        tts=openai.TTS(),
+        llm=anthropic.LLM(model="claude-haiku-4-5-20251001"),
+        tts=deepgram.TTS(),
         vad=silero.VAD.load(),
     )
     await session.start(agent=OutboundCaller(), room=ctx.room)

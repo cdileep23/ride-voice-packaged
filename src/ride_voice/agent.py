@@ -1,5 +1,5 @@
 from livekit.agents import Agent, AgentSession, JobContext, WorkerOptions, cli
-from livekit.plugins import deepgram, openai, silero
+from livekit.plugins import anthropic, deepgram, silero
 
 from ride_voice.config import AGENT_NAME
 from ride_voice.tools import book_ride, cancel_booking, get_ride_options
@@ -22,8 +22,8 @@ async def entrypoint(ctx: JobContext) -> None:
     await ctx.connect()
     session = AgentSession(
         stt=deepgram.STT(model="nova-3"),
-        llm=openai.LLM(model="gpt-4.1-mini"),
-        tts=openai.TTS(voice="alloy"),
+        llm=anthropic.LLM(model="claude-sonnet-4-5"),
+        tts=deepgram.TTS(model="aura-asteria-en"),
         vad=silero.VAD.load(),
     )
     await session.start(agent=RideAgent(), room=ctx.room)

@@ -1,1 +1,1 @@
-livekit-agents[openai,deepgram,silero]==1.2.14
+livekit-agents[anthropic,deepgram,silero]==1.2.14
